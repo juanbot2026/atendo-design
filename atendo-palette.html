@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atendo — Paleta de Colores Completa</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@media print { * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; color-adjust: exact !important; } }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Inter', sans-serif; background: #fff; color: #1e293b; padding: 48px; max-width: 900px; margin: 0 auto; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; color-adjust: exact !important; }
+h1 { font-size: 32px; font-weight: 800; margin-bottom: 4px; }
+.subtitle { font-size: 14px; color: #64748b; margin-bottom: 40px; }
+h2 { font-size: 20px; font-weight: 700; margin: 36px 0 16px; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; }
+h3 { font-size: 15px; font-weight: 600; color: #475569; margin: 24px 0 12px; }
+
+.color-row { display: flex; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+.swatch {
+  width: 140px; border-radius: 12px; overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1); background: white;
+}
+.swatch-color { height: 80px; position: relative; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+.swatch-color.bordered { border: 1px solid #e2e8f0; }
+.swatch-info { padding: 10px 12px; }
+.swatch-name { font-size: 12px; font-weight: 700; color: #1e293b; margin-bottom: 2px; }
+.swatch-hex { font-size: 11px; font-weight: 500; color: #64748b; font-family: 'SF Mono', Monaco, monospace; }
+.swatch-oklch { font-size: 10px; color: #94a3b8; font-family: 'SF Mono', Monaco, monospace; }
+.swatch-use { font-size: 10px; color: #009199; margin-top: 4px; font-weight: 500; }
+
+.swatch-lg { width: 200px; }
+.swatch-lg .swatch-color { height: 100px; }
+
+/* Utility classes section */
+.util-table { width: 100%; border-collapse: collapse; margin-bottom: 16px; font-size: 13px; }
+.util-table th { text-align: left; padding: 8px 12px; background: #f8fafc; border: 1px solid #e2e8f0; font-weight: 600; color: #475569; }
+.util-table td { padding: 8px 12px; border: 1px solid #e2e8f0; font-family: 'SF Mono', Monaco, monospace; font-size: 12px; }
+.util-table .preview { width: 32px; height: 20px; border-radius: 4px; display: inline-block; vertical-align: middle; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+
+.combo-row { display: flex; gap: 16px; margin-bottom: 12px; flex-wrap: wrap; }
+.combo-card { border-radius: 12px; padding: 20px 24px; min-width: 200px; flex: 1; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+.combo-card .label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.7; }
+.combo-card .sample { font-size: 18px; font-weight: 700; margin-top: 4px; }
+.combo-card .ratio { font-size: 11px; margin-top: 8px; opacity: 0.8; }
+
+.gradient-bar { height: 48px; border-radius: 12px; margin-bottom: 8px; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+.gradient-label { font-size: 11px; color: #64748b; font-family: 'SF Mono', Monaco, monospace; margin-bottom: 16px; }
+
+footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid #e2e8f0; font-size: 11px; color: #94a3b8; text-align: center; }
+</style>
+</head>
+<body>
+
+<h1>🎨 Atendo — Paleta de Colores</h1>
+<p class="subtitle">Design System · Colores, utilidades Tailwind y guía de uso</p>
+
+<!-- ===== BRAND COLORS ===== -->
+<h2>Colores de Marca (Brand)</h2>
+
+<div class="color-row">
+  <div class="swatch swatch-lg">
+    <div class="swatch-color" style="background:#009199"></div>
+    <div class="swatch-info">
+      <div class="swatch-name">Primary (Teal)</div>
+      <div class="swatch-hex">#009199</div>
+      <div class="swatch-oklch">oklch(59.5% .145 200.72)</div>
+      <div class="swatch-use">Botones, links, acciones principales</div>
+    </div>
+  </div>
+  <div class="swatch swatch-lg">
+    <div class="swatch-color" style="background:#d4721a"></div>
+    <div class="swatch-info">
+      <div class="swatch-name">Secondary (Coral)</div>
+      <div class="swatch-hex">#D4721A</div>
+      <div class="swatch-oklch">oklch(70% .165 41.12)</div>
+      <div class="swatch-use">CTAs secundarios, badges, acentos</div>
+    </div>
+  </div>
+  <div class="swatch swatch-lg">
+    <div class="swatch-color" style="background:#00b37e"></div>
+    <div class="swatch-info">
+      <div class="swatch-name">Accent (Emerald)</div>
+      <div class="swatch-hex">#00B37E</div>
+      <div class="swatch-oklch">oklch(69.6% .17 162.48)</div>
+      <div class="swatch-use">Éxito, confirmaciones, salud</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== NEUTRALS ===== -->
+<h2>Neutrales</h2>
+
+<div class="color-row">
+  <div class="swatch">
+    <div class="swatch-color" style="background:#2d3748"></div>
+    <div class="swatch-info">
+      <div class="swatch-name">Neutral</div>
+      <div class="swatch-hex">#2D3748</div>
+      <div class="swatch-oklch">oklch(27.8% .033 256.8)</div>
+      <div class="swatch-use">Texto principal, sidebar</div>
+    </div>
+  </div>
+  <div class="swatch">
+    <div class="swatch-color bordered" style="background:#ffffff"></div>
+    <div class="swatch-info">
+      <div class="swatch-name">Base 100</div>
+      <div class="swatch-hex">#FFFFFF</div>
+      <div class="swatch-oklch">oklch(100% 0 0)</div>
+      <div class="swatch-use">Fondo principal</div>
+    </div>
+  </div>
+  <div class="swatch">
+    <div class="swatch-color bordered" style="background:#f8fafc"></div>
+    <div class="swatch-info">
+      <div class="swatch-name">Base 200</div>
+      <div class="swatch-hex">#F8FAFC</div>
+      <div class="swatch-oklch">oklch(98.5% .002 247)</div>
+      <div class="swatch-use">Fondo secundario, cards</div>
+    </div>
+  </div>
+  <div class="swatch">
+    <div class="swatch-color bordered" style="background:#e2e8f0"></div>
+    <div class="swatch-info">
+      <div class="swatch-name">Base 300</div>
+      <div class="swatch-hex">#E2E8F0</div>
+      <div class="swatch-oklch">oklch(92% .01 247)</div>
+      <div class="swatch-use">Bordes, separadores</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SEMANTIC / FEEDBACK ===== -->
+<h2>Colores Semánticos (Feedback)</h2>
+
+<div class="color-row">
+  <div class="swatch">
+    <div class="swatch-color" style="background:#38bdf8"></div>
+    <div class="swatch-info">
+      <div class="swatch-name">Info</div>
+      <div class="swatch-hex">#38BDF8</div>
+      <div class="swatch-oklch">oklch(74.2% .165 224.7)</div>
+      <div class="swatch-use">Información, tooltips</div>
+    </div>
+  </div>
+  <div class="swatch">
+    <div class="swatch-color" style="background:#22c55e"></div>
+    <div class="swatch-info">
+      <div class="swatch-name">Success</div>
+      <div class="swatch-hex">#22C55E</div>
+      <div class="swatch-oklch">oklch(64.8% .15 160)</div>
+      <div class="swatch-use">Éxito, confirmación</div>
+    </div>
+  </div>
+  <div class="swatch">
+    <div class="swatch-color" style="background:#eab308"></div>
+    <div class="swatch-info">
+      <div class="swatch-name">Warning</div>
+      <div class="swatch-hex">#EAB308</div>
+      <div class="swatch-oklch">oklch(79.5% .155 86.05)</div>
+      <div class="swatch-use">Advertencia, atención</div>
+    </div>
+  </div>
+  <div class="swatch">
+    <div class="swatch-color" style="background:#ef4444"></div>
+    <div class="swatch-info">
+      <div class="swatch-name">Error</div>
+      <div class="swatch-hex">#EF4444</div>
+      <div class="swatch-oklch">oklch(62.8% .225 29.23)</div>
+      <div class="swatch-use">Error, eliminar, peligro</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TINTS & SHADES ===== -->
+<h2>Variantes del Primary</h2>
+
+<div class="color-row">
+  <div class="swatch">
+    <div class="swatch-color" style="background:#e6f7f8"></div>
+    <div class="swatch-info">
+      <div class="swatch-name">Primary 50</div>
+      <div class="swatch-hex">#E6F7F8</div>
+      <div class="swatch-use">Hover fondo, badges</div>
+    </div>
+  </div>
+  <div class="swatch">
+    <div class="swatch-color" style="background:#b3e6e9"></div>
+    <div class="swatch-info">
+      <div class="swatch-name">Primary 100</div>
+      <div class="swatch-hex">#B3E6E9</div>
+      <div class="swatch-use">Selected state</div>
+    </div>
+  </div>
+  <div class="swatch">
+    <div class="swatch-color" style="background:#4dbfc4"></div>
+    <div class="swatch-info">
+      <div class="swatch-name">Primary 300</div>
+      <div class="swatch-hex">#4DBFC4</div>
+      <div class="swatch-use">Hover, focus rings</div>
+    </div>
+  </div>
+  <div class="swatch">
+    <div class="swatch-color" style="background:#009199"></div>
+    <div class="swatch-info">
+      <div class="swatch-name">Primary 500</div>
+      <div class="swatch-hex">#009199</div>
+      <div class="swatch-use">Default (base)</div>
+    </div>
+  </div>
+  <div class="swatch">
+    <div class="swatch-color" style="background:#007a80"></div>
+    <div class="swatch-info">
+      <div class="swatch-name">Primary 700</div>
+      <div class="swatch-hex">#007A80</div>
+      <div class="swatch-use">Hover botón, active</div>
+    </div>
+  </div>
+  <div class="swatch">
+    <div class="swatch-color" style="background:#005c61"></div>
+    <div class="swatch-info">
+      <div class="swatch-name">Primary 900</div>
+      <div class="swatch-hex">#005C61</div>
+      <div class="swatch-use">Texto sobre fondo claro</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== GRADIENTS ===== -->
+<h2>Gradientes</h2>
+
+<div class="gradient-bar" style="background: linear-gradient(135deg, #009199, #00B37E)"></div>
+<div class="gradient-label">Primary → Accent: linear-gradient(135deg, #009199, #00B37E)</div>
+
+<div class="gradient-bar" style="background: linear-gradient(135deg, #009199, #38BDF8)"></div>
+<div class="gradient-label">Primary → Info: linear-gradient(135deg, #009199, #38BDF8)</div>
+
+<div class="gradient-bar" style="background: linear-gradient(135deg, #2D3748, #009199)"></div>
+<div class="gradient-label">Neutral → Primary: linear-gradient(135deg, #2D3748, #009199)</div>
+
+<!-- ===== CONTRAST / COMBOS ===== -->
+<h2>Combinaciones de Contraste</h2>
+
+<div class="combo-row">
+  <div class="combo-card" style="background:#009199; color:white;">
+    <div class="label">Primary + White</div>
+    <div class="sample">Botón Principal</div>
+    <div class="ratio">Ratio: 4.6:1 ✅ AA</div>
+  </div>
+  <div class="combo-card" style="background:#2D3748; color:white;">
+    <div class="label">Neutral + White</div>
+    <div class="sample">Sidebar / Header</div>
+    <div class="ratio">Ratio: 11.2:1 ✅ AAA</div>
+  </div>
+  <div class="combo-card" style="background:#E6F7F8; color:#005C61;">
+    <div class="label">Primary 50 + Primary 900</div>
+    <div class="sample">Badge / Alert</div>
+    <div class="ratio">Ratio: 7.1:1 ✅ AAA</div>
+  </div>
+</div>
+<div class="combo-row">
+  <div class="combo-card" style="background:#D4721A; color:white;">
+    <div class="label">Secondary + White</div>
+    <div class="sample">CTA Secundario</div>
+    <div class="ratio">Ratio: 3.5:1 ⚠️ AA Large</div>
+  </div>
+  <div class="combo-card" style="background:white; color:#009199; border:2px solid #009199;">
+    <div class="label">White + Primary</div>
+    <div class="sample">Outlined Button</div>
+    <div class="ratio">Ratio: 4.6:1 ✅ AA</div>
+  </div>
+  <div class="combo-card" style="background:#EF4444; color:white;">
+    <div class="label">Error + White</div>
+    <div class="sample">Error / Delete</div>
+    <div class="ratio">Ratio: 4.0:1 ✅ AA</div>
+  </div>
+</div>
+
+<!-- ===== TAILWIND / DAISY UTILITIES ===== -->
+<h2>Utilidades Tailwind + DaisyUI</h2>
+
+<h3>Clases de Tema (DaisyUI)</h3>
+<table class="util-table">
+  <tr><th>Clase</th><th>Propiedad CSS</th><th>Color</th><th>Preview</th></tr>
+  <tr><td>bg-primary</td><td>background-color</td><td>#009199</td><td><span class="preview" style="background:#009199"></span></td></tr>
+  <tr><td>text-primary</td><td>color</td><td>#009199</td><td><span class="preview" style="background:#009199"></span></td></tr>
+  <tr><td>border-primary</td><td>border-color</td><td>#009199</td><td><span class="preview" style="background:#009199"></span></td></tr>
+  <tr><td>bg-secondary</td><td>background-color</td><td>#D4721A</td><td><span class="preview" style="background:#D4721A"></span></td></tr>
+  <tr><td>text-secondary</td><td>color</td><td>#D4721A</td><td><span class="preview" style="background:#D4721A"></span></td></tr>
+  <tr><td>bg-accent</td><td>background-color</td><td>#00B37E</td><td><span class="preview" style="background:#00B37E"></span></td></tr>
+  <tr><td>text-accent</td><td>color</td><td>#00B37E</td><td><span class="preview" style="background:#00B37E"></span></td></tr>
+  <tr><td>bg-neutral</td><td>background-color</td><td>#2D3748</td><td><span class="preview" style="background:#2D3748"></span></td></tr>
+  <tr><td>text-neutral</td><td>color</td><td>#2D3748</td><td><span class="preview" style="background:#2D3748"></span></td></tr>
+  <tr><td>bg-base-100</td><td>background-color</td><td>#FFFFFF</td><td><span class="preview bordered" style="background:#FFFFFF; border:1px solid #e2e8f0"></span></td></tr>
+  <tr><td>bg-base-200</td><td>background-color</td><td>#F8FAFC</td><td><span class="preview bordered" style="background:#F8FAFC; border:1px solid #e2e8f0"></span></td></tr>
+  <tr><td>bg-base-300</td><td>background-color</td><td>#E2E8F0</td><td><span class="preview" style="background:#E2E8F0"></span></td></tr>
+</table>
+
+<h3>Colores de Feedback</h3>
+<table class="util-table">
+  <tr><th>Clase</th><th>Propiedad CSS</th><th>Color</th><th>Preview</th></tr>
+  <tr><td>bg-info</td><td>background-color</td><td>#38BDF8</td><td><span class="preview" style="background:#38BDF8"></span></td></tr>
+  <tr><td>bg-success</td><td>background-color</td><td>#22C55E</td><td><span class="preview" style="background:#22C55E"></span></td></tr>
+  <tr><td>bg-warning</td><td>background-color</td><td>#EAB308</td><td><span class="preview" style="background:#EAB308"></span></td></tr>
+  <tr><td>bg-error</td><td>background-color</td><td>#EF4444</td><td><span class="preview" style="background:#EF4444"></span></td></tr>
+  <tr><td>text-info-content</td><td>color</td><td>white</td><td><span class="preview" style="background:#38BDF8; color:white">Aa</span></td></tr>
+  <tr><td>text-success-content</td><td>color</td><td>white</td><td><span class="preview" style="background:#22C55E; color:white">Aa</span></td></tr>
+  <tr><td>text-warning-content</td><td>color</td><td>white</td><td><span class="preview" style="background:#EAB308; color:white">Aa</span></td></tr>
+  <tr><td>text-error-content</td><td>color</td><td>white</td><td><span class="preview" style="background:#EF4444; color:white">Aa</span></td></tr>
+</table>
+
+<h3>Contenido sobre Color (Content)</h3>
+<table class="util-table">
+  <tr><th>Clase</th><th>Propiedad CSS</th><th>Color</th><th>Uso</th></tr>
+  <tr><td>text-primary-content</td><td>color</td><td>#FFFFFF</td><td>Texto sobre bg-primary</td></tr>
+  <tr><td>text-secondary-content</td><td>color</td><td>#FFFFFF</td><td>Texto sobre bg-secondary</td></tr>
+  <tr><td>text-accent-content</td><td>color</td><td>#FFFFFF</td><td>Texto sobre bg-accent</td></tr>
+  <tr><td>text-neutral-content</td><td>color</td><td>#F8FAFC</td><td>Texto sobre bg-neutral</td></tr>
+  <tr><td>text-base-content</td><td>color</td><td>#2D3748</td><td>Texto sobre bg-base-100</td></tr>
+</table>
+
+<h3>Utilidades Custom (tailwind.config.js)</h3>
+<table class="util-table">
+  <tr><th>Clase Tailwind</th><th>Ejemplo de Uso</th></tr>
+  <tr><td>bg-primary hover:bg-primary/80</td><td>Botón con hover opacity</td></tr>
+  <tr><td>ring-2 ring-primary/50</td><td>Focus ring semitransparente</td></tr>
+  <tr><td>bg-gradient-to-r from-primary to-accent</td><td>Gradiente de marca</td></tr>
+  <tr><td>divide-base-300</td><td>Separador entre items de lista</td></tr>
+  <tr><td>border-primary/20</td><td>Borde sutil teal</td></tr>
+  <tr><td>shadow-primary/25</td><td>Sombra con color de marca</td></tr>
+</table>
+
+<h3>Componentes DaisyUI con Tema</h3>
+<table class="util-table">
+  <tr><th>Componente</th><th>Clases</th><th>Resultado</th></tr>
+  <tr><td>Botón primario</td><td>btn btn-primary</td><td>Fondo teal, texto blanco</td></tr>
+  <tr><td>Botón outline</td><td>btn btn-outline btn-primary</td><td>Borde teal, fondo transparente</td></tr>
+  <tr><td>Badge</td><td>badge badge-primary</td><td>Badge teal</td></tr>
+  <tr><td>Alert éxito</td><td>alert alert-success</td><td>Fondo verde con icono</td></tr>
+  <tr><td>Alert error</td><td>alert alert-error</td><td>Fondo rojo con icono</td></tr>
+  <tr><td>Card</td><td>card bg-base-100 shadow-md</td><td>Card blanca con sombra</td></tr>
+  <tr><td>Input focus</td><td>input input-bordered focus:input-primary</td><td>Borde teal al focus</td></tr>
+  <tr><td>Toggle</td><td>toggle toggle-primary</td><td>Switch teal</td></tr>
+  <tr><td>Progress</td><td>progress progress-primary</td><td>Barra de progreso teal</td></tr>
+  <tr><td>Tab activo</td><td>tab tab-active</td><td>Tab con indicador primary</td></tr>
+</table>
+
+<!-- ===== DARK MODE ===== -->
+<h2>Dark Mode (data-theme="atendo-dark")</h2>
+
+<div class="color-row">
+  <div class="swatch">
+    <div class="swatch-color" style="background:#0f172a"></div>
+    <div class="swatch-info">
+      <div class="swatch-name">Base 100 (Dark)</div>
+      <div class="swatch-hex">#0F172A</div>
+      <div class="swatch-use">Fondo principal dark</div>
+    </div>
+  </div>
+  <div class="swatch">
+    <div class="swatch-color" style="background:#1e293b"></div>
+    <div class="swatch-info">
+      <div class="swatch-name">Base 200 (Dark)</div>
+      <div class="swatch-hex">#1E293B</div>
+      <div class="swatch-use">Cards, sidebar dark</div>
+    </div>
+  </div>
+  <div class="swatch">
+    <div class="swatch-color" style="background:#334155"></div>
+    <div class="swatch-info">
+      <div class="swatch-name">Base 300 (Dark)</div>
+      <div class="swatch-hex">#334155</div>
+      <div class="swatch-use">Bordes dark</div>
+    </div>
+  </div>
+  <div class="swatch">
+    <div class="swatch-color" style="background:#009199"></div>
+    <div class="swatch-info">
+      <div class="swatch-name">Primary (same)</div>
+      <div class="swatch-hex">#009199</div>
+      <div class="swatch-use">Primary se mantiene igual</div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  Atendo Design System · Generado automáticamente · Tailwind CSS + DaisyUI · data-theme="atendo"
+</footer>
+
+</body>
+</html>

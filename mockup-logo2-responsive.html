@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atendo — Logo 2 Responsive: Desktop + Mobile</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f1f5f9; padding: 32px; }
+.title { text-align: center; font-size: 24px; font-weight: 700; color: #1e293b; margin-bottom: 8px; }
+.subtitle { text-align: center; font-size: 14px; color: #64748b; margin-bottom: 32px; }
+.devices { display: flex; gap: 32px; justify-content: center; align-items: flex-start; }
+.device-label { text-align: center; font-size: 13px; font-weight: 600; color: #64748b; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 12px; }
+
+/* Desktop frame */
+.desktop-frame {
+  width: 620px;
+  background: #1e293b;
+  border-radius: 12px;
+  padding: 8px 8px 0;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+}
+.desktop-dots { display: flex; gap: 6px; padding: 6px 8px 10px; }
+.desktop-dots span { width: 10px; height: 10px; border-radius: 50%; }
+.desktop-dots .r { background: #ef4444; }
+.desktop-dots .y { background: #eab308; }
+.desktop-dots .g { background: #22c55e; }
+.desktop-screen { background: white; border-radius: 4px 4px 0 0; overflow: hidden; }
+
+/* Mobile frame */
+.mobile-frame {
+  width: 280px;
+  background: #1e293b;
+  border-radius: 28px;
+  padding: 12px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+}
+.mobile-notch { width: 80px; height: 6px; background: #334155; border-radius: 3px; margin: 4px auto 10px; }
+.mobile-screen { background: white; border-radius: 16px; overflow: hidden; }
+.mobile-home { width: 40px; height: 4px; background: #475569; border-radius: 2px; margin: 10px auto 4px; }
+
+/* Shared navbar */
+.navbar { display: flex; align-items: center; justify-content: space-between; background: white; padding: 10px 16px; border-bottom: 1px solid #e2e8f0; }
+.navbar-brand { display: flex; align-items: center; gap: 8px; }
+.navbar-brand svg { width: 28px; height: 28px; }
+.navbar-brand span { font-size: 16px; font-weight: 700; color: #009199; letter-spacing: 0.1em; }
+.navbar-links { display: flex; gap: 16px; color: #64748b; font-size: 12px; }
+.navbar-cta { background: #009199; color: white; padding: 6px 14px; border-radius: 6px; font-weight: 600; font-size: 12px; }
+
+/* Mobile navbar */
+.mobile-nav { padding: 10px 12px; }
+.mobile-nav .navbar-brand svg { width: 24px; height: 24px; }
+.mobile-nav .navbar-brand span { font-size: 14px; }
+.hamburger { width: 20px; height: 14px; display: flex; flex-direction: column; justify-content: space-between; }
+.hamburger span { display: block; height: 2px; background: #64748b; border-radius: 1px; }
+
+/* Dashboard */
+.dashboard { background: #f8fafc; padding: 16px; }
+.dashboard h3 { font-size: 14px; font-weight: 600; color: #1e293b; margin-bottom: 12px; }
+.stat-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+.stat-card { background: white; border-radius: 8px; padding: 12px; box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
+.stat-card .label { font-size: 9px; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.05em; }
+.stat-card .value { font-size: 18px; font-weight: 800; color: #1e293b; margin-top: 2px; }
+.stat-card .change { font-size: 9px; color: #10b981; margin-top: 2px; }
+
+/* Mobile dashboard */
+.mobile-dash .stat-cards { grid-template-columns: 1fr; gap: 6px; }
+.mobile-dash .stat-card { padding: 10px; display: flex; align-items: center; justify-content: space-between; }
+.mobile-dash .stat-card .value { font-size: 16px; margin-top: 0; }
+.mobile-dash .stat-card .label { font-size: 10px; }
+
+/* Table */
+.table-mock { background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
+.table-row { display: flex; padding: 8px 12px; font-size: 11px; border-bottom: 1px solid #f1f5f9; align-items: center; }
+.table-row.header { background: #f8fafc; font-weight: 600; color: #64748b; }
+.table-row .name { flex: 1; color: #1e293b; font-weight: 500; }
+.table-row .time { width: 60px; color: #64748b; text-align: center; }
+.table-row .status { width: 70px; text-align: center; }
+.badge { padding: 2px 8px; border-radius: 999px; font-size: 10px; font-weight: 600; }
+.badge-confirm { background: #dcfce7; color: #16a34a; }
+.badge-pending { background: #fef3c7; color: #d97706; }
+.badge-done { background: #e0f2fe; color: #0284c7; }
+
+/* Mobile list */
+.mobile-list { padding: 8px; }
+.mobile-item { background: white; border-radius: 8px; padding: 10px 12px; margin-bottom: 6px; box-shadow: 0 1px 2px rgba(0,0,0,0.05); display: flex; justify-content: space-between; align-items: center; }
+.mobile-item .info .pname { font-size: 12px; font-weight: 600; color: #1e293b; }
+.mobile-item .info .ptime { font-size: 10px; color: #94a3b8; }
+.mobile-item .badge { font-size: 9px; }
+
+/* Bottom nav mobile */
+.bottom-nav { display: flex; justify-content: space-around; padding: 8px 0; border-top: 1px solid #e2e8f0; background: white; }
+.bottom-nav-item { text-align: center; font-size: 9px; color: #94a3b8; }
+.bottom-nav-item.active { color: #009199; }
+.bottom-nav-item .icon { font-size: 16px; margin-bottom: 2px; }
+
+/* Login screens */
+.section-label { text-align: center; font-size: 18px; font-weight: 700; color: #1e293b; margin: 40px 0 20px; }
+.login-row { display: flex; gap: 32px; justify-content: center; align-items: flex-start; }
+
+.login-desktop {
+  width: 620px; background: #1e293b; border-radius: 12px; padding: 8px 8px 0;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+}
+.login-desktop-screen { background: linear-gradient(135deg, #009199 0%, #00B37E 100%); border-radius: 4px 4px 0 0; padding: 40px; display: flex; justify-content: center; align-items: center; min-height: 340px; }
+.login-card { background: white; border-radius: 16px; padding: 36px 32px; width: 340px; text-align: center; box-shadow: 0 4px 24px rgba(0,0,0,0.15); }
+.login-card svg { width: 48px; height: 48px; margin-bottom: 4px; }
+.login-card .brand { color: #009199; font-weight: 700; letter-spacing: 0.1em; font-size: 12px; margin-bottom: 16px; }
+.login-card h2 { font-size: 20px; font-weight: 700; color: #1e293b; margin-bottom: 4px; }
+.login-card .sub { font-size: 12px; color: #94a3b8; margin-bottom: 20px; }
+.login-field { width: 100%; padding: 10px 14px; border: 1px solid #e2e8f0; border-radius: 8px; font-size: 12px; margin-bottom: 10px; color: #94a3b8; text-align: left; }
+.login-btn { width: 100%; padding: 10px; background: #009199; color: white; border: none; border-radius: 8px; font-size: 14px; font-weight: 600; margin-top: 4px; }
+.login-forgot { font-size: 11px; color: #009199; margin-top: 12px; }
+
+.login-mobile-screen { background: linear-gradient(180deg, #009199 0%, #00B37E 100%); border-radius: 16px; padding: 24px 16px; min-height: 460px; display: flex; flex-direction: column; justify-content: center; }
+.login-mobile-card { background: white; border-radius: 16px; padding: 28px 20px; text-align: center; box-shadow: 0 4px 24px rgba(0,0,0,0.15); }
+.login-mobile-card svg { width: 40px; height: 40px; margin-bottom: 4px; }
+.login-mobile-card .brand { color: #009199; font-weight: 700; letter-spacing: 0.1em; font-size: 11px; margin-bottom: 14px; }
+.login-mobile-card h2 { font-size: 18px; font-weight: 700; color: #1e293b; margin-bottom: 4px; }
+.login-mobile-card .sub { font-size: 11px; color: #94a3b8; margin-bottom: 16px; }
+.login-mobile-card .login-field { font-size: 13px; padding: 10px 12px; }
+.login-mobile-card .login-btn { font-size: 14px; }
+
+.color-primary { fill: #009199; }
+</style>
+</head>
+<body>
+
+<div class="title">Logo 2 — Pinwheel Dinámico</div>
+<div class="subtitle">Aplicación en Desktop y Mobile · Color primario #009199</div>
+
+<!-- ===== DASHBOARD VIEW ===== -->
+<div class="devices">
+  <!-- Desktop -->
+  <div>
+    <div class="device-label">💻 Desktop</div>
+    <div class="desktop-frame">
+      <div class="desktop-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div>
+      <div class="desktop-screen">
+        <div class="navbar">
+          <div class="navbar-brand">
+            <svg viewBox="0 0 1417.3 1417.3"><g><path class="color-primary" d="M1403.4,675.1c-11.6-359.1-305.6-646.9-667.3-648C761.6,379.6,1048.1,659.7,1403.4,675.1z"/><path class="color-primary" d="M736.1,1390.3c11.6-359.1,305.6-646.9,667.3-648C1377.8,1094.8,1091.3,1374.9,736.1,1390.3z"/><path class="color-primary" d="M468.9,253.7c-251.3,0-455,203.7-455,455s203.7,455,455,455s455-203.7,455-455S720.2,253.7,468.9,253.7z M515.6,405c73,65.6,85.5,170.7,85.5,170.7s-105.8-1.3-178.8-66.9c-73-65.6-85.5-170.7-85.5-170.7S442.6,339.4,515.6,405z M515.6,1012.3c-73,65.6-178.8,66.9-178.8,66.9s12.5-105.1,85.5-170.7c73-65.6,178.8-66.9,178.8-66.9S588.5,946.7,515.6,1012.3z M370.9,799.3c-133.3,0-241.3-94.7-241.3-94.7s108-94.7,241.3-94.7s241.3,94.7,241.3,94.7S504.2,799.3,370.9,799.3z"/></g></svg>
+            <span>ATENDO</span>
+          </div>
+          <div class="navbar-links"><span>Dashboard</span><span>Citas</span><span>Pacientes</span><span>Ajustes</span></div>
+          <div class="navbar-cta">+ Nueva Cita</div>
+        </div>
+        <div class="dashboard">
+          <h3>Dashboard</h3>
+          <div class="stat-cards">
+            <div class="stat-card"><div class="label">Citas hoy</div><div class="value">12</div><div class="change">↑ 8%</div></div>
+            <div class="stat-card"><div class="label">Pacientes</div><div class="value">248</div><div class="change">↑ 3 nuevos</div></div>
+            <div class="stat-card"><div class="label">Ingresos</div><div class="value">$2.4M</div><div class="change">↑ 12%</div></div>
+          </div>
+          <div class="table-mock">
+            <div class="table-row header"><div class="name">Paciente</div><div class="time">Hora</div><div class="status">Estado</div></div>
+            <div class="table-row"><div class="name">María García</div><div class="time">09:00</div><div class="status"><span class="badge badge-confirm">Confirmada</span></div></div>
+            <div class="table-row"><div class="name">Juan Pérez</div><div class="time">09:30</div><div class="status"><span class="badge badge-pending">Pendiente</span></div></div>
+            <div class="table-row"><div class="name">Ana López</div><div class="time">10:00</div><div class="status"><span class="badge badge-done">Atendida</span></div></div>
+            <div class="table-row"><div class="name">Carlos Ruiz</div><div class="time">10:30</div><div class="status"><span class="badge badge-confirm">Confirmada</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile -->
+  <div>
+    <div class="device-label">📱 Mobile</div>
+    <div class="mobile-frame">
+      <div class="mobile-notch"></div>
+      <div class="mobile-screen">
+        <div class="navbar mobile-nav">
+          <div class="navbar-brand">
+            <svg viewBox="0 0 1417.3 1417.3"><g><path class="color-primary" d="M1403.4,675.1c-11.6-359.1-305.6-646.9-667.3-648C761.6,379.6,1048.1,659.7,1403.4,675.1z"/><path class="color-primary" d="M736.1,1390.3c11.6-359.1,305.6-646.9,667.3-648C1377.8,1094.8,1091.3,1374.9,736.1,1390.3z"/><path class="color-primary" d="M468.9,253.7c-251.3,0-455,203.7-455,455s203.7,455,455,455s455-203.7,455-455S720.2,253.7,468.9,253.7z M515.6,405c73,65.6,85.5,170.7,85.5,170.7s-105.8-1.3-178.8-66.9c-73-65.6-85.5-170.7-85.5-170.7S442.6,339.4,515.6,405z M515.6,1012.3c-73,65.6-178.8,66.9-178.8,66.9s12.5-105.1,85.5-170.7c73-65.6,178.8-66.9,178.8-66.9S588.5,946.7,515.6,1012.3z M370.9,799.3c-133.3,0-241.3-94.7-241.3-94.7s108-94.7,241.3-94.7s241.3,94.7,241.3,94.7S504.2,799.3,370.9,799.3z"/></g></svg>
+            <span>ATENDO</span>
+          </div>
+          <div class="hamburger"><span></span><span></span><span></span></div>
+        </div>
+        <div class="dashboard mobile-dash" style="padding:10px;">
+          <h3 style="font-size:13px; margin-bottom:8px;">Hoy</h3>
+          <div class="stat-cards">
+            <div class="stat-card"><div class="label">Citas</div><div class="value">12</div></div>
+            <div class="stat-card"><div class="label">Pacientes</div><div class="value">248</div></div>
+          </div>
+          <div class="mobile-list" style="padding:0; margin-top:8px;">
+            <div class="mobile-item"><div class="info"><div class="pname">María García</div><div class="ptime">09:00</div></div><span class="badge badge-confirm">Confirmada</span></div>
+            <div class="mobile-item"><div class="info"><div class="pname">Juan Pérez</div><div class="ptime">09:30</div></div><span class="badge badge-pending">Pendiente</span></div>
+            <div class="mobile-item"><div class="info"><div class="pname">Ana López</div><div class="ptime">10:00</div></div><span class="badge badge-done">Atendida</span></div>
+          </div>
+        </div>
+        <div class="bottom-nav">
+          <div class="bottom-nav-item active"><div class="icon">🏠</div>Inicio</div>
+          <div class="bottom-nav-item"><div class="icon">📅</div>Citas</div>
+          <div class="bottom-nav-item"><div class="icon">👥</div>Pacientes</div>
+          <div class="bottom-nav-item"><div class="icon">⚙️</div>Más</div>
+        </div>
+      </div>
+      <div class="mobile-home"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== LOGIN VIEW ===== -->
+<div class="section-label">Pantalla de Login</div>
+
+<div class="login-row">
+  <!-- Desktop login -->
+  <div>
+    <div class="device-label">💻 Desktop</div>
+    <div class="login-desktop">
+      <div class="desktop-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div>
+      <div class="login-desktop-screen">
+        <div class="login-card">
+          <svg viewBox="0 0 1417.3 1417.3"><g><path class="color-primary" d="M1403.4,675.1c-11.6-359.1-305.6-646.9-667.3-648C761.6,379.6,1048.1,659.7,1403.4,675.1z"/><path class="color-primary" d="M736.1,1390.3c11.6-359.1,305.6-646.9,667.3-648C1377.8,1094.8,1091.3,1374.9,736.1,1390.3z"/><path class="color-primary" d="M468.9,253.7c-251.3,0-455,203.7-455,455s203.7,455,455,455s455-203.7,455-455S720.2,253.7,468.9,253.7z M515.6,405c73,65.6,85.5,170.7,85.5,170.7s-105.8-1.3-178.8-66.9c-73-65.6-85.5-170.7-85.5-170.7S442.6,339.4,515.6,405z M515.6,1012.3c-73,65.6-178.8,66.9-178.8,66.9s12.5-105.1,85.5-170.7c73-65.6,178.8-66.9,178.8-66.9S588.5,946.7,515.6,1012.3z M370.9,799.3c-133.3,0-241.3-94.7-241.3-94.7s108-94.7,241.3-94.7s241.3,94.7,241.3,94.7S504.2,799.3,370.9,799.3z"/></g></svg>
+          <div class="brand">ATENDO</div>
+          <h2>Iniciar sesión</h2>
+          <div class="sub">Ingresa a tu cuenta profesional</div>
+          <div class="login-field">correo@ejemplo.com</div>
+          <div class="login-field">••••••••</div>
+          <div class="login-btn">Ingresar</div>
+          <div class="login-forgot">¿Olvidaste tu contraseña?</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile login -->
+  <div>
+    <div class="device-label">📱 Mobile</div>
+    <div class="mobile-frame">
+      <div class="mobile-notch"></div>
+      <div class="login-mobile-screen">
+        <div class="login-mobile-card">
+          <svg viewBox="0 0 1417.3 1417.3"><g><path class="color-primary" d="M1403.4,675.1c-11.6-359.1-305.6-646.9-667.3-648C761.6,379.6,1048.1,659.7,1403.4,675.1z"/><path class="color-primary" d="M736.1,1390.3c11.6-359.1,305.6-646.9,667.3-648C1377.8,1094.8,1091.3,1374.9,736.1,1390.3z"/><path class="color-primary" d="M468.9,253.7c-251.3,0-455,203.7-455,455s203.7,455,455,455s455-203.7,455-455S720.2,253.7,468.9,253.7z M515.6,405c73,65.6,85.5,170.7,85.5,170.7s-105.8-1.3-178.8-66.9c-73-65.6-85.5-170.7-85.5-170.7S442.6,339.4,515.6,405z M515.6,1012.3c-73,65.6-178.8,66.9-178.8,66.9s12.5-105.1,85.5-170.7c73-65.6,178.8-66.9,178.8-66.9S588.5,946.7,515.6,1012.3z M370.9,799.3c-133.3,0-241.3-94.7-241.3-94.7s108-94.7,241.3-94.7s241.3,94.7,241.3,94.7S504.2,799.3,370.9,799.3z"/></g></svg>
+          <div class="brand">ATENDO</div>
+          <h2>Iniciar sesión</h2>
+          <div class="sub">Ingresa a tu cuenta profesional</div>
+          <div class="login-field">correo@ejemplo.com</div>
+          <div class="login-field">••••••••</div>
+          <div class="login-btn">Ingresar</div>
+          <div class="login-forgot" style="font-size:11px; color:#009199; margin-top:10px;">¿Olvidaste tu contraseña?</div>
+        </div>
+      </div>
+      <div class="mobile-home"></div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

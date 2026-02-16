@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atendo — Logo 3 Dark Mode v2</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #1a1a2e; padding: 32px; }
+.title { text-align: center; font-size: 24px; font-weight: 700; color: #DDE6ED; margin-bottom: 8px; }
+.subtitle { text-align: center; font-size: 14px; color: #9DB2BF; margin-bottom: 32px; }
+.devices { display: flex; gap: 32px; justify-content: center; align-items: flex-start; }
+.device-label { text-align: center; font-size: 13px; font-weight: 600; color: #9DB2BF; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 12px; }
+
+.desktop-frame { width: 620px; background: #1a1a2e; border-radius: 12px; padding: 8px 8px 0; box-shadow: 0 8px 32px rgba(0,0,0,0.4); }
+.desktop-dots { display: flex; gap: 6px; padding: 6px 8px 10px; }
+.desktop-dots span { width: 10px; height: 10px; border-radius: 50%; }
+.desktop-dots .r { background: #ef4444; } .desktop-dots .y { background: #eab308; } .desktop-dots .g { background: #22c55e; }
+.desktop-screen { background: #27374D; border-radius: 4px 4px 0 0; overflow: hidden; }
+
+.mobile-frame { width: 280px; background: #1a1a2e; border-radius: 28px; padding: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.4); }
+.mobile-notch { width: 80px; height: 6px; background: #27374D; border-radius: 3px; margin: 4px auto 10px; }
+.mobile-screen { background: #27374D; border-radius: 16px; overflow: hidden; }
+.mobile-home { width: 40px; height: 4px; background: #526D82; border-radius: 2px; margin: 10px auto 4px; }
+
+.navbar { display: flex; align-items: center; justify-content: space-between; background: #526D82; padding: 10px 16px;  }
+.navbar-brand { display: flex; align-items: center; gap: 8px; }
+.navbar-brand svg { width: 28px; height: 28px; }
+.navbar-brand span { font-size: 16px; font-weight: 700; color: #DDE6ED; letter-spacing: 0.1em; }
+.navbar-links { display: flex; gap: 16px; color: #DDE6ED; font-size: 12px; opacity: 0.7; }
+.navbar-links .active { opacity: 1; }
+.navbar-cta { background: #DDE6ED; color: #27374D; padding: 6px 14px; border-radius: 6px; font-weight: 600; font-size: 12px; }
+
+.mobile-nav { padding: 10px 12px; }
+.mobile-nav .navbar-brand svg { width: 24px; height: 24px; }
+.mobile-nav .navbar-brand span { font-size: 14px; }
+.hamburger { width: 20px; height: 14px; display: flex; flex-direction: column; justify-content: space-between; }
+.hamburger span { display: block; height: 2px; background: #DDE6ED; border-radius: 1px; }
+
+.dashboard { background: #27374D; padding: 16px; }
+.dashboard h3 { font-size: 14px; font-weight: 600; color: #DDE6ED; margin-bottom: 12px; }
+.stat-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+.stat-card { background: #526D82; border-radius: 8px; padding: 12px;  }
+.stat-card .label { font-size: 9px; color: #9DB2BF; text-transform: uppercase; letter-spacing: 0.05em; }
+.stat-card .value { font-size: 18px; font-weight: 800; color: #DDE6ED; margin-top: 2px; }
+.stat-card .change { font-size: 9px; color: #5eead4; margin-top: 2px; }
+
+.table-mock { background: #526D82; border-radius: 8px; overflow: hidden;  }
+.table-row { display: flex; padding: 8px 12px; font-size: 11px;  align-items: center; }
+.table-row.header { background: rgba(39,55,77,0.5); font-weight: 600; color: #9DB2BF; }
+.table-row .name { flex: 1; color: #DDE6ED; font-weight: 500; }
+.table-row .time { width: 60px; color: #9DB2BF; text-align: center; }
+.table-row .status { width: 70px; text-align: center; }
+.badge { padding: 2px 8px; border-radius: 999px; font-size: 10px; font-weight: 600; }
+.badge-confirm { background: rgba(221,230,237,0.15); color: #DDE6ED; }
+.badge-pending { background: rgba(234,179,8,0.15); color: #fbbf24; }
+.badge-done { background: rgba(56,189,248,0.15); color: #38bdf8; }
+
+.mobile-dash .stat-cards { grid-template-columns: 1fr; gap: 6px; }
+.mobile-dash .stat-card { display: flex; align-items: center; justify-content: space-between; padding: 10px; }
+.mobile-dash .stat-card .value { font-size: 16px; margin-top: 0; }
+.mobile-item { background: #526D82; border-radius: 8px; padding: 10px 12px; margin-bottom: 6px;  display: flex; justify-content: space-between; align-items: center; }
+.mobile-item .pname { font-size: 12px; font-weight: 600; color: #DDE6ED; }
+.mobile-item .ptime { font-size: 10px; color: #9DB2BF; }
+
+.bottom-nav { display: flex; justify-content: space-around; padding: 8px 0;  background: #526D82; }
+.bottom-nav-item { text-align: center; font-size: 9px; color: #9DB2BF; }
+.bottom-nav-item.active { color: #DDE6ED; }
+.bottom-nav-item .icon { font-size: 16px; margin-bottom: 2px; }
+
+.section-label { text-align: center; font-size: 18px; font-weight: 700; color: #DDE6ED; margin: 40px 0 20px; }
+.login-row { display: flex; gap: 32px; justify-content: center; align-items: flex-start; }
+
+.login-desktop { width: 620px; background: #1a1a2e; border-radius: 12px; padding: 8px 8px 0; box-shadow: 0 8px 32px rgba(0,0,0,0.4); }
+.login-desktop-screen { background: #27374D; border-radius: 4px 4px 0 0; padding: 40px; display: flex; justify-content: center; align-items: center; min-height: 340px; position: relative; overflow: hidden; }
+.login-desktop-screen::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle at 30% 50%, rgba(221,230,237,0.04) 0%, transparent 50%), radial-gradient(circle at 70% 50%, rgba(157,178,191,0.04) 0%, transparent 50%); }
+.login-card { background: #526D82; border-radius: 16px; padding: 36px 32px; width: 340px; text-align: center; box-shadow: 0 4px 24px rgba(0,0,0,0.3);  position: relative; z-index: 1; }
+.login-card svg { width: 48px; height: 48px; margin-bottom: 4px; }
+.login-card .brand { color: #DDE6ED; font-weight: 700; letter-spacing: 0.1em; font-size: 12px; margin-bottom: 16px; }
+.login-card h2 { font-size: 20px; font-weight: 700; color: #DDE6ED; margin-bottom: 4px; }
+.login-card .sub { font-size: 12px; color: #9DB2BF; margin-bottom: 20px; }
+.login-field { width: 100%; padding: 10px 14px;  background: #27374D; border-radius: 8px; font-size: 12px; margin-bottom: 10px; color: #9DB2BF; text-align: left; }
+.login-btn { width: 100%; padding: 10px; background: #DDE6ED; color: #27374D; border: none; border-radius: 8px; font-size: 14px; font-weight: 600; margin-top: 4px; }
+.login-forgot { font-size: 11px; color: #DDE6ED; margin-top: 12px; opacity: 0.7; }
+
+.login-mobile-screen { background: #27374D; border-radius: 16px; padding: 24px 16px; min-height: 460px; display: flex; flex-direction: column; justify-content: center; }
+.login-mobile-card { background: #526D82; border-radius: 16px; padding: 28px 20px; text-align: center;  }
+.login-mobile-card svg { width: 40px; height: 40px; margin-bottom: 4px; }
+.login-mobile-card .brand { color: #DDE6ED; font-weight: 700; letter-spacing: 0.1em; font-size: 11px; margin-bottom: 14px; }
+.login-mobile-card h2 { font-size: 18px; font-weight: 700; color: #DDE6ED; margin-bottom: 4px; }
+.login-mobile-card .sub { font-size: 11px; color: #9DB2BF; margin-bottom: 16px; }
+.login-mobile-card .login-field { font-size: 13px; padding: 10px 12px; background: #27374D;  color: #9DB2BF; }
+.login-mobile-card .login-btn { font-size: 14px; background: #DDE6ED; color: #27374D; }
+
+.color-logo { fill: #DDE6ED; }
+</style>
+</head>
+<body>
+
+<div class="title">Logo 3 — Emblema Circular · Dark Mode v2</div>
+<div class="subtitle">Nueva paleta: Base 100 #27374D · Base 200 #526D82 · Base 300 #9DB2BF · Logo #DDE6ED</div>
+
+<div class="devices">
+  <div>
+    <div class="device-label">💻 Desktop</div>
+    <div class="desktop-frame">
+      <div class="desktop-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div>
+      <div class="desktop-screen">
+        <div class="navbar">
+          <div class="navbar-brand">
+            <svg viewBox="0 0 1417.3 1417.3"><g><path class="color-logo" d="M708.7,33.3c-373,0-675.4,302.4-675.4,675.4S335.7,1384,708.7,1384c373,0,675.4-302.4,675.4-675.4S1081.7,33.3,708.7,33.3z M708.7,1284c-317.7,0-575.3-257.6-575.3-575.3c0-317.7,257.6-575.3,575.3-575.3c317.7,0,575.3,257.6,575.3,575.3C1284,1026.4,1026.4,1284,708.7,1284z"/><path class="color-logo" d="M708.7,433.5c-262.5,0-475.3,212.8-475.3,475.3S446.2,1384,708.7,1384s475.3-212.8,475.3-475.3S971.1,433.5,708.7,433.5z M708.7,1284c-207.2,0-375.2-168-375.2-375.2s168-375.2,375.2-375.2c207.2,0,375.2,168,375.2,375.2S915.9,1284,708.7,1284z"/><path class="color-logo" d="M708.7,833.7c-152,0-275.1,123.2-275.1,275.1c0,152,123.2,275.1,275.1,275.1c152,0,275.1-123.2,275.1-275.1C983.8,956.9,860.6,833.7,708.7,833.7z M708.7,1284c-96.7,0-175.1-78.4-175.1-175.1c0-96.7,78.4-175.1,175.1-175.1s175.1,78.4,175.1,175.1C883.8,1205.6,805.4,1284,708.7,1284z"/><path class="color-logo" d="M741.9,1384c355.3-11.4,640-302.4,641.1-660.2C1034.2,749.1,757.1,1032.5,741.9,1384z"/><path class="color-logo" d="M34.3,723.8c355.3,11.4,640,302.4,641.1,660.2C326.6,1358.7,49.5,1075.3,34.3,723.8z"/><path class="color-logo" d="M714.4,163c0,0-130.3,148.5-130.3,331.7s130.3,331.7,130.3,331.7s130.3-148.5,130.3-331.7S714.4,163,714.4,163z"/><path class="color-logo" d="M1218.1,447.8c0,0-144.5,17.2-234.7,117.5s-92,245.8-92,245.8s144.5-17.2,234.7-117.5C1216.3,593.3,1218.1,447.8,1218.1,447.8z"/><path class="color-logo" d="M525.9,811.1c0,0-144.5-17.2-234.7-117.5s-92-245.8-92-245.8S343.7,465,433.9,565.3S525.9,811.1,525.9,811.1z"/></g></svg>
+            <span>ATENDO</span>
+          </div>
+          <div class="navbar-links"><span class="active">Dashboard</span><span>Citas</span><span>Pacientes</span><span>Ajustes</span></div>
+          <div class="navbar-cta">+ Nueva Cita</div>
+        </div>
+        <div class="dashboard">
+          <h3>Dashboard</h3>
+          <div class="stat-cards">
+            <div class="stat-card"><div class="label">Citas hoy</div><div class="value">12</div><div class="change">↑ 8%</div></div>
+            <div class="stat-card"><div class="label">Pacientes</div><div class="value">248</div><div class="change">↑ 3 nuevos</div></div>
+            <div class="stat-card"><div class="label">Ingresos</div><div class="value">$2.4M</div><div class="change">↑ 12%</div></div>
+          </div>
+          <div class="table-mock">
+            <div class="table-row header"><div class="name">Paciente</div><div class="time">Hora</div><div class="status">Estado</div></div>
+            <div class="table-row"><div class="name">María García</div><div class="time">09:00</div><div class="status"><span class="badge badge-confirm">Confirmada</span></div></div>
+            <div class="table-row"><div class="name">Juan Pérez</div><div class="time">09:30</div><div class="status"><span class="badge badge-pending">Pendiente</span></div></div>
+            <div class="table-row"><div class="name">Ana López</div><div class="time">10:00</div><div class="status"><span class="badge badge-done">Atendida</span></div></div>
+            <div class="table-row"><div class="name">Carlos Ruiz</div><div class="time">10:30</div><div class="status"><span class="badge badge-confirm">Confirmada</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="device-label">📱 Mobile</div>
+    <div class="mobile-frame">
+      <div class="mobile-notch"></div>
+      <div class="mobile-screen">
+        <div class="navbar mobile-nav">
+          <div class="navbar-brand">
+            <svg viewBox="0 0 1417.3 1417.3"><g><path class="color-logo" d="M708.7,33.3c-373,0-675.4,302.4-675.4,675.4S335.7,1384,708.7,1384c373,0,675.4-302.4,675.4-675.4S1081.7,33.3,708.7,33.3z M708.7,1284c-317.7,0-575.3-257.6-575.3-575.3c0-317.7,257.6-575.3,575.3-575.3c317.7,0,575.3,257.6,575.3,575.3C1284,1026.4,1026.4,1284,708.7,1284z"/><path class="color-logo" d="M708.7,433.5c-262.5,0-475.3,212.8-475.3,475.3S446.2,1384,708.7,1384s475.3-212.8,475.3-475.3S971.1,433.5,708.7,433.5z M708.7,1284c-207.2,0-375.2-168-375.2-375.2s168-375.2,375.2-375.2c207.2,0,375.2,168,375.2,375.2S915.9,1284,708.7,1284z"/><path class="color-logo" d="M708.7,833.7c-152,0-275.1,123.2-275.1,275.1c0,152,123.2,275.1,275.1,275.1c152,0,275.1-123.2,275.1-275.1C983.8,956.9,860.6,833.7,708.7,833.7z M708.7,1284c-96.7,0-175.1-78.4-175.1-175.1c0-96.7,78.4-175.1,175.1-175.1s175.1,78.4,175.1,175.1C883.8,1205.6,805.4,1284,708.7,1284z"/><path class="color-logo" d="M741.9,1384c355.3-11.4,640-302.4,641.1-660.2C1034.2,749.1,757.1,1032.5,741.9,1384z"/><path class="color-logo" d="M34.3,723.8c355.3,11.4,640,302.4,641.1,660.2C326.6,1358.7,49.5,1075.3,34.3,723.8z"/><path class="color-logo" d="M714.4,163c0,0-130.3,148.5-130.3,331.7s130.3,331.7,130.3,331.7s130.3-148.5,130.3-331.7S714.4,163,714.4,163z"/><path class="color-logo" d="M1218.1,447.8c0,0-144.5,17.2-234.7,117.5s-92,245.8-92,245.8s144.5-17.2,234.7-117.5C1216.3,593.3,1218.1,447.8,1218.1,447.8z"/><path class="color-logo" d="M525.9,811.1c0,0-144.5-17.2-234.7-117.5s-92-245.8-92-245.8S343.7,465,433.9,565.3S525.9,811.1,525.9,811.1z"/></g></svg>
+            <span>ATENDO</span>
+          </div>
+          <div class="hamburger"><span></span><span></span><span></span></div>
+        </div>
+        <div class="dashboard mobile-dash" style="padding:10px;">
+          <h3 style="font-size:13px; margin-bottom:8px;">Hoy</h3>
+          <div class="stat-cards">
+            <div class="stat-card"><div class="label">Citas</div><div class="value">12</div></div>
+            <div class="stat-card"><div class="label">Pacientes</div><div class="value">248</div></div>
+          </div>
+          <div style="margin-top:8px;">
+            <div class="mobile-item"><div><div class="pname">María García</div><div class="ptime">09:00</div></div><span class="badge badge-confirm">Confirmada</span></div>
+            <div class="mobile-item"><div><div class="pname">Juan Pérez</div><div class="ptime">09:30</div></div><span class="badge badge-pending">Pendiente</span></div>
+            <div class="mobile-item"><div><div class="pname">Ana López</div><div class="ptime">10:00</div></div><span class="badge badge-done">Atendida</span></div>
+          </div>
+        </div>
+        <div class="bottom-nav">
+          <div class="bottom-nav-item active"><div class="icon">🏠</div>Inicio</div>
+          <div class="bottom-nav-item"><div class="icon">📅</div>Citas</div>
+          <div class="bottom-nav-item"><div class="icon">👥</div>Pacientes</div>
+          <div class="bottom-nav-item"><div class="icon">⚙️</div>Más</div>
+        </div>
+      </div>
+      <div class="mobile-home"></div>
+    </div>
+  </div>
+</div>
+
+<div class="section-label">Login</div>
+<div class="login-row">
+  <div>
+    <div class="device-label">💻 Desktop</div>
+    <div class="login-desktop">
+      <div class="desktop-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div>
+      <div class="login-desktop-screen">
+        <div class="login-card">
+          <svg viewBox="0 0 1417.3 1417.3"><g><path class="color-logo" d="M708.7,33.3c-373,0-675.4,302.4-675.4,675.4S335.7,1384,708.7,1384c373,0,675.4-302.4,675.4-675.4S1081.7,33.3,708.7,33.3z M708.7,1284c-317.7,0-575.3-257.6-575.3-575.3c0-317.7,257.6-575.3,575.3-575.3c317.7,0,575.3,257.6,575.3,575.3C1284,1026.4,1026.4,1284,708.7,1284z"/><path class="color-logo" d="M708.7,433.5c-262.5,0-475.3,212.8-475.3,475.3S446.2,1384,708.7,1384s475.3-212.8,475.3-475.3S971.1,433.5,708.7,433.5z M708.7,1284c-207.2,0-375.2-168-375.2-375.2s168-375.2,375.2-375.2c207.2,0,375.2,168,375.2,375.2S915.9,1284,708.7,1284z"/><path class="color-logo" d="M708.7,833.7c-152,0-275.1,123.2-275.1,275.1c0,152,123.2,275.1,275.1,275.1c152,0,275.1-123.2,275.1-275.1C983.8,956.9,860.6,833.7,708.7,833.7z M708.7,1284c-96.7,0-175.1-78.4-175.1-175.1c0-96.7,78.4-175.1,175.1-175.1s175.1,78.4,175.1,175.1C883.8,1205.6,805.4,1284,708.7,1284z"/><path class="color-logo" d="M741.9,1384c355.3-11.4,640-302.4,641.1-660.2C1034.2,749.1,757.1,1032.5,741.9,1384z"/><path class="color-logo" d="M34.3,723.8c355.3,11.4,640,302.4,641.1,660.2C326.6,1358.7,49.5,1075.3,34.3,723.8z"/><path class="color-logo" d="M714.4,163c0,0-130.3,148.5-130.3,331.7s130.3,331.7,130.3,331.7s130.3-148.5,130.3-331.7S714.4,163,714.4,163z"/><path class="color-logo" d="M1218.1,447.8c0,0-144.5,17.2-234.7,117.5s-92,245.8-92,245.8s144.5-17.2,234.7-117.5C1216.3,593.3,1218.1,447.8,1218.1,447.8z"/><path class="color-logo" d="M525.9,811.1c0,0-144.5-17.2-234.7-117.5s-92-245.8-92-245.8S343.7,465,433.9,565.3S525.9,811.1,525.9,811.1z"/></g></svg>
+          <div class="brand">ATENDO</div>
+          <h2>Iniciar sesión</h2>
+          <div class="sub">Ingresa a tu cuenta profesional</div>
+          <div class="login-field">correo@ejemplo.com</div>
+          <div class="login-field">••••••••</div>
+          <div class="login-btn">Ingresar</div>
+          <div class="login-forgot">¿Olvidaste tu contraseña?</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div>
+    <div class="device-label">📱 Mobile</div>
+    <div class="mobile-frame">
+      <div class="mobile-notch"></div>
+      <div class="login-mobile-screen">
+        <div class="login-mobile-card">
+          <svg viewBox="0 0 1417.3 1417.3"><g><path class="color-logo" d="M708.7,33.3c-373,0-675.4,302.4-675.4,675.4S335.7,1384,708.7,1384c373,0,675.4-302.4,675.4-675.4S1081.7,33.3,708.7,33.3z M708.7,1284c-317.7,0-575.3-257.6-575.3-575.3c0-317.7,257.6-575.3,575.3-575.3c317.7,0,575.3,257.6,575.3,575.3C1284,1026.4,1026.4,1284,708.7,1284z"/><path class="color-logo" d="M708.7,433.5c-262.5,0-475.3,212.8-475.3,475.3S446.2,1384,708.7,1384s475.3-212.8,475.3-475.3S971.1,433.5,708.7,433.5z M708.7,1284c-207.2,0-375.2-168-375.2-375.2s168-375.2,375.2-375.2c207.2,0,375.2,168,375.2,375.2S915.9,1284,708.7,1284z"/><path class="color-logo" d="M708.7,833.7c-152,0-275.1,123.2-275.1,275.1c0,152,123.2,275.1,275.1,275.1c152,0,275.1-123.2,275.1-275.1C983.8,956.9,860.6,833.7,708.7,833.7z M708.7,1284c-96.7,0-175.1-78.4-175.1-175.1c0-96.7,78.4-175.1,175.1-175.1s175.1,78.4,175.1,175.1C883.8,1205.6,805.4,1284,708.7,1284z"/><path class="color-logo" d="M741.9,1384c355.3-11.4,640-302.4,641.1-660.2C1034.2,749.1,757.1,1032.5,741.9,1384z"/><path class="color-logo" d="M34.3,723.8c355.3,11.4,640,302.4,641.1,660.2C326.6,1358.7,49.5,1075.3,34.3,723.8z"/><path class="color-logo" d="M714.4,163c0,0-130.3,148.5-130.3,331.7s130.3,331.7,130.3,331.7s130.3-148.5,130.3-331.7S714.4,163,714.4,163z"/><path class="color-logo" d="M1218.1,447.8c0,0-144.5,17.2-234.7,117.5s-92,245.8-92,245.8s144.5-17.2,234.7-117.5C1216.3,593.3,1218.1,447.8,1218.1,447.8z"/><path class="color-logo" d="M525.9,811.1c0,0-144.5-17.2-234.7-117.5s-92-245.8-92-245.8S343.7,465,433.9,565.3S525.9,811.1,525.9,811.1z"/></g></svg>
+          <div class="brand">ATENDO</div>
+          <h2>Iniciar sesión</h2>
+          <div class="sub">Ingresa a tu cuenta profesional</div>
+          <div class="login-field">correo@ejemplo.com</div>
+          <div class="login-field">••••••••</div>
+          <div class="login-btn">Ingresar</div>
+          <div class="login-forgot" style="font-size:11px; color:#DDE6ED; margin-top:10px; opacity:0.7;">¿Olvidaste tu contraseña?</div>
+        </div>
+      </div>
+      <div class="mobile-home"></div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
